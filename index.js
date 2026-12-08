@@ -2,6 +2,7 @@ const express = require('express');
 const pool = require('./config/database');
 const supabase = require('./config/supabase');
 const listingsRoutes = require('./routes/listings');
+const conversationsRoutes = require('./routes/conversations');
 const authentifier = require('./middleware/auth.middleware');
 const cors = require('cors');
 
@@ -18,8 +19,14 @@ app.use(cors({
 
 app.use(express.json());
 
-// Routes
+// Routes:
 app.use('/api/listings', listingsRoutes);
+
+// Route Conversation
+app.use('/api/conversations', conversationsRoutes);
+
+//Route messages
+app.get('/:id/messages', )
 
 // Route d'accueil
 app.get('/', (req, res) => {
