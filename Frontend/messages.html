@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | Koto</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="messages.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+
+            <a href="index.html" class="navbar-logo">
+                Koto-listing
+            </a>
+
+            <button class="navbar-toggle" aria-label="Ouvrir le menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="navbar-menu">
+                <li><a href="discover.html">Découvrir</a></li>
+                <!--<li><a href="messages.html" class="active">Messages</a></li> -->
+                <li><a href="create-listing.html">Publier une annonce</a></li>
+                <li><a href="howToUse.html">Comment ça marche</a></li>
+                <li><a href="profile.html">Mon espace</a></li>
+                <li><a href="login.html">Connexion</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <main class="messages-container">
+
+        <h1>Mes messages</h1>
+
+        <section class="messages-layout">
+
+            <!-- Liste des conversations -->
+            <aside id="conversations-list">
+                <p>Chargement des conversations...</p>
+            </aside>
+
+            <!-- Conversation sélectionnée -->
+            <section id="conversation-panel">
+                <p>Sélectionnez une conversation.</p>
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- Scripts Koto -->
+    <script src="auth-ui.js"></script>
+    <script src="script.js"></script>
+    <script src="messages.js"></script>
+
+</body>
+</html>

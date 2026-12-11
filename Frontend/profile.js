@@ -95,7 +95,7 @@ async function chargerMesAnnonces() {
         if (!session) {
             //document.getElementById("connexionProfile").textContent = "Connectez-vous ou créez un compte pour continuer à votre profil.";
 
-            window.alert('Connectez-vous ou créez un compte pour continuer à votre profil.');
+            window.alert('Connectez-vous ou créez un compte pour continuer à votre espace.');
             window.location.replace('login.html');
             return;
         }
