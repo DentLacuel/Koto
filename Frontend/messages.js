@@ -25,8 +25,11 @@ async function initialiserMessagerie() {
 
         const accessToken = data.session.access_token;
 
-        await chargerConversations(accessToken);
+    // Récupérer l'identifiant de conversation dans l'URL
+    const parametresURL = new URLSearchParams(window.location.search);
+    const conversationId = parametresURL.get('conversation');
 
+    await chargerConversations(accessToken, conversationId);
     } catch (error) {
 
         console.error(`Erreur d'initialisation :`, error);
@@ -37,7 +40,7 @@ async function initialiserMessagerie() {
 
 
 // Récupérer les conversations depuis le backend
-async function chargerConversations(accessToken) {
+async function chargerConversations(accessToken, conversationId = null) {
 
     const conversationsList =
         document.querySelector('#conversations-list');
@@ -61,6 +64,21 @@ async function chargerConversations(accessToken) {
         const resultat = await response.json();
 
         afficherConversations(resultat.conversations);
+
+        // Ouvrir automatiquement une conversation si un identifiant est fourni
+   
+if (conversationId !== null) {
+
+    const conversationAouvrir = resultat.conversations.find(
+        conversation => String(conversation.id) === conversationId
+    );
+
+    if (conversationAouvrir) {
+        await chargerMessages(conversationAouvrir, accessToken);
+    } else {
+        console.warn('Conversation introuvable dans la liste.');
+    }
+}
 
     } catch (error) {
 

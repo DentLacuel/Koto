@@ -1,5 +1,8 @@
 
-const API_URL = 'https://koto-cjyf.onrender.com/api/listings';
+//http://localhost:3000/api - https://koto-cjyf.onrender.com/api
+const API_BASE_URL = 'http://localhost:3000/api';
+const API_URL = `${API_BASE_URL}/listings`;
+
 let toutesLesAnnonces = [];
 
 // Récupérer les annonces depuis l'API
@@ -295,6 +298,73 @@ function afficherAnnonces(annonces) {
             'Vendeur : ' + (annonce.seller_name || 'Non disponible');
 
         details.append(descriptionTitle, description, seller);
+
+        // Bouton pour contacter le vendeur
+        const boutonContacter = document.createElement('button');
+
+        boutonContacter.type = 'button';
+        boutonContacter.textContent = 'Contacter le vendeur';
+
+        boutonContacter.classList.add('btn-contacter-vendeur');
+
+        details.appendChild(boutonContacter);
+
+            // Gestionnaire de click pour contacter vendeur
+      
+boutonContacter.addEventListener('click', async (event) => {
+    event.stopPropagation();
+
+    try {
+        // 1. Vérifier la session Supabase
+        const { data, error } =
+            await window.kotoSupabase.auth.getSession();
+
+        if (error) {
+            throw new Error('Impossible de vérifier votre connexion.');
+        }
+
+        if (!data.session) {
+            alert(`Connectez-vous ou créez un compte pour contacter le vendeur.`);
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // 2. Envoyer la requête POST
+        const response = await fetch(`${API_BASE_URL}/conversations`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${data.session.access_token}`
+            },
+            body: JSON.stringify({
+                listing_id: annonce.id
+            })
+        });
+
+        const resultat = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                resultat.message || 'Impossible de créer la conversation.'
+            );
+        }
+
+        // 3. Vérifier que le serveur a retourné une conversation
+        if (!resultat.conversation || !resultat.conversation.id) {
+            throw new Error(
+                'La réponse du serveur ne contient pas de conversation valide.'
+            );
+        }
+
+        window.location.href = `messages.html?conversation=${resultat.conversation.id}`;
+        //console.log('Conversation récupérée ou créée :', resultat);
+
+    } catch (error) {
+        console.error('Erreur de contact du vendeur :', error);
+        alert(error.message);
+    }
+});
+
 
         // Assembler la carte
         card.append(imageContainer, info, details);
