@@ -1,0 +1,41 @@
+
+/* Conteneur de la conversation */
+#conversation-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Style commun aux bulles */
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    overflow-wrap: break-word;
+}
+
+/* Messages envoyés par l'utilisateur connecté */
+.message-sent {
+    align-self: flex-end;
+    background-color: #d1e7dd;
+    text-align: right;
+}
+
+/* Messages reçus de l'autre participant */
+.message-received {
+    align-self: flex-start;
+    background-color: #e9ecef;
+    text-align: left;
+}
+
+/* Date du message */
+.message-bubble small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.75rem;
+    color: #666;
+}

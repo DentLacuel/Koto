@@ -105,14 +105,15 @@ const creerOuRecupererConversation  = async (req, res) => {
 
 
 //fonction pour récupérer les conversations de l'utilisateur connecté
-
 const recupererConversations = async (req, res) => {
 
     console.log('La route GET recupererConversations est exécutée');
+
     try {
         const userId = req.user.id;
-        console.log(" Conversation - L'utilisateur connecté : ", userId);
 
+        console.log("Utilisateur connecté :", userId);
+// alias conversations c et listings l
         const resultat = await pool.query(
             `SELECT
                 c.id,
@@ -120,32 +121,58 @@ const recupererConversations = async (req, res) => {
                 c.buyer_id,
                 c.seller_id,
                 c.created_at,
-                l.title AS listing_title
+                l.title AS listing_title,
+
+                CASE
+                    WHEN c.buyer_id = $1
+                    THEN vendeur.first_name
+                    ELSE acheteur.first_name
+                END AS autre_prenom,
+
+                CASE
+                    WHEN c.buyer_id = $1
+                    THEN vendeur.last_name
+                    ELSE acheteur.last_name
+                END AS autre_nom
+
             FROM conversations c
-            JOIN listings l ON l.id = c.listing_id
+
+            JOIN listings l
+                ON l.id = c.listing_id
+
+            JOIN users acheteur
+                ON acheteur.id = c.buyer_id
+
+            JOIN users vendeur
+                ON vendeur.id = c.seller_id
+
             WHERE c.buyer_id = $1
-            OR c.seller_id = $1
+               OR c.seller_id = $1
+
             ORDER BY c.created_at DESC`,
-                [userId]
+
+            [userId]
         );
-        
+
         return res.status(200).json({
             success: true,
             conversations: resultat.rows
         });
-    } 
-    
-    catch (error) {
-        console.error('Erreur lors de la récupération des conversations :', error);
+
+    } catch (error) {
+
+        console.error(
+            'Erreur lors de la récupération des conversations :',
+            error
+        );
 
         return res.status(500).json({
-        success: false,
-        message: 'Impossible de récupérer les conversations.'
-    });
-
+            success: false,
+            message: 'Impossible de récupérer les conversations.'
+        });
     }
+};
 
-}
 
 // Fonction pour récupérer des messages
 const recupererMessages = async (req, res) => {
@@ -183,23 +210,24 @@ const recupererMessages = async (req, res) => {
 
         //4. Récupérer les messages de la conversation
          const messages = await pool.query(
-            `SELECT 
-            id,
-            conversation_id,
-            sender_id,
-            content,
-            created_at
+            `SELECT
+                id,
+                conversation_id,
+                sender_id,
+                content,
+                created_at,
+                sender_id = $2 AS est_mon_message
             FROM messages
             WHERE conversation_id = $1
             ORDER BY created_at ASC`,
-            [conversationId]
+            [conversationId, userId]
         );
 
 
         //5. retourner les messages
         return res.status(200).json({
             success : true,
-            message: messages.rows
+            messages: messages.rows
         });
     }
 
