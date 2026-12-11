@@ -1,5 +1,5 @@
-//'https://koto-cjyf.onrender.com/api'
-const API_BASE_URL = 'http://localhost:3000/api';
+//'https://koto-cjyf.onrender.com/api' - http://localhost:3000/api
+const API_BASE_URL = 'https://koto-cjyf.onrender.com/api';
 
 // Gestion de l'actualisation automatique
 let intervalActualisation = null;
@@ -67,7 +67,7 @@ async function chargerConversations(accessToken, conversationId = null) {
 
         // Ouvrir automatiquement une conversation si un identifiant est fourni
    
-if (conversationId !== null) {
+    if (conversationId !== null) {
 
     const conversationAouvrir = resultat.conversations.find(
         conversation => String(conversation.id) === conversationId
