@@ -92,10 +92,3 @@ test('Annonce sans localisation. Rejetée1', () => {
     
     assert.equal(validerAnnonce(annonce), false);
 });
-
-
-// Test volontairement incorrect pour tester et valider le CI/CD
-
-test('Test CI volonaitement échoué pour tester', () => {
-    assert.equal(1,2);
-});
