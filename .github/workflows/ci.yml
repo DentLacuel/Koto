@@ -53,3 +53,34 @@ jobs:
 
       - name: Déployer le frontend
         run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}"
+
+  health-check:
+    name: Vérification après déploiement
+    needs: deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Vérifier le backend et le frontend
+        run: |
+          verifier_service() {
+            local url="$1"
+            local nom="$2"
+
+            echo "Vérification du service : $nom"
+
+            for tentative in {1..30}; do
+              if curl --fail --silent --show-error --output /dev/null --max-time 10 "$url"; then
+                echo "Succès : $nom répond correctement."
+                return 0
+              fi
+
+              echo "Tentative $tentative/30 échouée. Nouvelle tentative dans 10 secondes..."
+              sleep 10
+            done
+
+            echo "::error::$nom ne répond pas correctement après 30 tentatives."
+            return 1
+          }
+
+          verifier_service "https://koto-cjyf.onrender.com/" "Backend"
+          verifier_service "https://koto-frontend.onrender.com/" "Frontend"
