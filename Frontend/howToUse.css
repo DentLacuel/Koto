@@ -1,4 +1,7 @@
 #introH1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color:rgb(5, 5, 5);
     font-family: Verdana;
     padding-left: 5px;
@@ -8,45 +11,45 @@
 #about{
     color:rgb(65, 65, 65);
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #aboutp1{
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #buy{
     color:rgb(65, 65, 65);
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #buyp1{
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #sell{
     color:rgb(65, 65, 65);
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #sellp1{
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #contacts{
     color:rgb(65, 65, 65);
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 #contact_help{
     color:rgb(65, 65, 65);
     font-family: Verdana;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 

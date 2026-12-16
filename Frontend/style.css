@@ -9,7 +9,16 @@ background: url() no-repeat center center/cover;*/
 body {
     font-family: Verdana;
     min-height: 100vh;
-    background-color: rgb(255, 255, 255);
+    /*background-color: rgb(255, 255, 255);*/
+    /* background: linear-gradient(
+        135deg,
+        #e3effa,
+        #fefff5,
+        #e1f2ed,
+        #bbecf0
+     );
+     */
+     
     
 }
 
@@ -39,9 +48,9 @@ body {
 
 .navbar-logo {
     font-weight: bold;
-    font-family: Verdana;
+    font-family: 'Courier New', Courier, monospace;
     font-size: 1.5rem;
-    color: #524134;
+    color: #2b6777;
     text-decoration: none;
     cursor: pointer;
 }
