@@ -12,8 +12,8 @@ app.use(cors({
     origin: [
             'http://127.0.0.1:5500',
             'http://localhost:5500',
-            'https://koto.onrender.com',
-           'https://koto-frontend.onrender.com'
+            'https://koto-listing.onrender.com',
+            'https://koto-frontend.onrender.com'
     ]
 }));
 

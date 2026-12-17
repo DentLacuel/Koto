@@ -83,4 +83,4 @@ jobs:
           }
 
           verifier_service "https://koto-cjyf.onrender.com/" "Backend"
-          verifier_service "https://koto.onrender.com/" "Frontend"
+          verifier_service "https://koto-listing.onrender.com/" "Frontend"
