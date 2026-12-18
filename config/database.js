@@ -1,4 +1,4 @@
-// Module de connexion pour utiliser pg et la chiane de connexion fourinie par Superbase.
+// Module de connexion pour utiliser pg et la chaine de connexion fournie par Superbase.
 // Config le pool de connexion
 
 require('dotenv').config();

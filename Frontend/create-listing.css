@@ -1,45 +1,112 @@
+/* Conteneur principal */
 
-#publishH1{
-   display: inline-block;
+.create-listing-container {
     display: flex;
-    justify-content: center;
-    font-size: 30px; 
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
 }
 
-/*#publishP1{
-    font-family: Verdana;
-    padding-left: 5px;
-    color:rgb(100, 100, 100);
-}*/
+
+/* Titre de la page */
+
+#publishH1 {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 30px;
+}
+
+
+/* Formulaire */
+
+#listing-form {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+
+/* Champs Formulaire */
+
+.form-group {
+    margin-bottom: 15px;
+}
 
 .form-group label {
+    display: block;
+    margin-bottom: 8px;
     padding: 5px;
-    font-family: verdana;
+    font-family: Verdana;
     font-size: 15px;
     font-weight: bold;
     color: #333;
-    display: block;
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
-    border-color: rgb(112, 112, 112);
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgb(112, 112, 112);
     border-radius: 5px;
-    padding-left: 3px;
-    padding: 5px;
+    padding: 10px;
+    font-family: Verdana;
     font-size: 15px;
 }
 
 
-#submitListingBtn{
-    color: aliceblue;
-    font-family: Verdana;
-    border-color: rgb(0, 0, 0);
-    background-color: rgb(55, 142, 255);
-    border-radius: 5px;
-    padding: 8px;
+/*Description*/
+
+#description {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/*Photos*/
+
+#photosP,
+#photosP2 {
+    color: gray;
     font-size: 14px;
 }
 
-    
+
+/* Bouton publier annonce*/
+
+#submitListingBtn {
+    color: aliceblue;
+    font-family: Verdana;
+    font-size: 14px;
+    border: 1px solid rgb(0, 0, 0);
+    background-color: rgb(55, 142, 255);
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+
+/* Responsive */
+
+@media screen and (max-width: 600px) {
+
+    .create-listing-container {
+        padding: 15px;
+    }
+
+    #listing-form {
+        max-width: 100%;
+    }
+
+    #publishH1 {
+        font-size: 24px;
+    }
+
+    #submitListingBtn {
+        width: 100%;
+    }
+
+}

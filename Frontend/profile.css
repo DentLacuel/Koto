@@ -1,5 +1,16 @@
 #connexionProfile{
-     display: flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    font-family: Verdana;
+}
+
+#maMessagerie {
+    font-family: Verdana;
+    font-size: 22px;
+}
+
+#mesAnnonces{
+    font-family: Verdana;
+    font-size: 22px;
 }

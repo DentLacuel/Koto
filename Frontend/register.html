@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer un compte | Koto</title>
+    <title>Créer un compte | Koto-listing</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register.css">
 </head>
 <body>
      <nav class="navbar">
@@ -28,8 +29,8 @@
     </nav>
 
     <main class="auth-container"><br>
-        <h1>Créer un compte Koto</h1><br>
-        <p>Rejoignez la communauté Koto.</p><br>
+        <h1 id="h1">Créer un compte Koto-listing</h1><br>
+        <p id="p1">Rejoignez la communauté.</p><br>
 
         <form id="register-form">
 
@@ -39,14 +40,15 @@
             <label for="last-name">Nom</label>
             <input type="text" id="last-name" required><br><br>
 
-            <label for="email">Adresse courriel</label>
-            <input type="email" id="email" required><br><br>
-
             <label for="university">Université (facultatif)</label>
             <input type="text" id="university"><br><br>
 
+            <label for="email">Adresse courriel</label>
+            <input type="email" id="email" required><br><br>
+
             <label for="password">Mot de passe</label>
             <input type="password" id="password" minlength="8" required><br><br>
+
 
             <button type="submit">Créer mon compte</button>
 

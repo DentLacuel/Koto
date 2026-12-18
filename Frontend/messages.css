@@ -1,4 +1,9 @@
 
+#mesMessages{
+    font-family: Verdana;
+    text-align: center;
+}
+
 /* Conteneur de la conversation */
 #conversation-panel {
     display: flex;

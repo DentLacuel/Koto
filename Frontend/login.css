@@ -8,6 +8,10 @@
 #p1{
     font-family: Verdana;
     font-weight: bold;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    color: gray;
 }
 
 
@@ -20,36 +24,45 @@
 }
 
 
-#emailaddress{
-    font-family: Verdana;
-    font-weight: bold;
-    padding: 10px;
-}
 
+#emailaddress,
 #accPassword{
     font-family: Verdana;
     font-weight: bold;
     padding: 10px;
 }
 
-
-#submitBtn {
-    grid-column: 1 / 5;
-    justify-self: center;
-    margin-top: 10px;
-     color: aliceblue;
+#email,
+#password{
+    width: 250px;
+    height: 30px;
+    padding: 8px;
+    box-sizing: border-box;
     font-family: Verdana;
     font-size: 14px;
+    border-radius: 7px;
+}
+
+
+#submitBtn {
+    width: 250px;
+    height: 30px;
+    grid-column: 1 / 5;
+    justify-self: center;
+    margin-top: 0px;
+    color: aliceblue;
+    font-family: Verdana;
     font-weight: bold;
+    font-size: 14px;
     border-color: rgb(0, 0, 0);
     background-color: rgb(55, 142, 255);
     border-radius: 5px;
-    padding: 5px;
+
 }
 
 #notMember{
     font-family: Verdana;
-    font-size: 14px;
+    font-size: 15px;
     
 }
 
@@ -64,15 +77,9 @@
         padding: 15px;
     }
 
-    #emailaddress,
-    #accPassword {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
     #submitBtn {
         width: 100%;
-        margin-top: 10px;
+        margin-bottom: 10px;
     }
 
     #notMember{
@@ -80,5 +87,24 @@
     font-size: 14px;
     
     }
+
+    #emailaddress,
+    #accPassword{
+    font-family: Verdana;
+    font-weight: bold;
+    padding: 10px;
+    width: 100%;
+    max-width: 350px;
+    width: 100%;
+    box-sizing: border-box;
+    }
+
+
+    #email,
+    #password{
+   width: 100%;
+max-width: 350px;
+}
+
 
 }
