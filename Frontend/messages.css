@@ -1,10 +1,55 @@
 
 #mesMessages{
-    font-family: Verdana;
+    font-family: Verdana, sans-serif;
     text-align: center;
+    margin-bottom: 30px;
 }
 
-/* Conteneur de la conversation */
+/* Conteneur principal */
+.messages-container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Organisation de la messagerie */
+.messages-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Liste des conversations */
+#conversations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+}
+
+/* Panneau de discussion*/
+#conversation-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    min-width: 0;
+    min-height: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+}
+ 
+ 
+/* Conteneur de la conversation
 #conversation-panel {
     display: flex;
     flex-direction: column;
@@ -14,6 +59,9 @@
     max-height: 500px;
     overflow-y: auto;
 }
+*/
+ 
+
 
 /* Style commun aux bulles */
 .message-bubble {
@@ -43,4 +91,272 @@
     margin-top: 5px;
     font-size: 0.75rem;
     color: #666;
+}
+
+
+/* Bouton retour profile */
+#returnProfile a {
+    display: inline-block;
+    padding: 12px 22px;
+
+    background-color: #3aad91;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+
+    border-radius: 6px;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+
+    font-family: Verdana;
+}
+
+#returnProfile a:hover {
+    background-color: #257e67;
+    transform: translateY(-2px);
+}
+
+#returnProfile a:active {
+    transform: translateY(0);
+}
+
+#returnProfile a:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 3px;
+}
+
+
+
+
+/* Boutons de la liste des conversations */
+.conversation-item {
+    width: 100%;
+    padding: 15px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* Nom du participant */
+.conversation-item h3 {
+    margin: 0;
+    font-family: Verdana, sans-serif;
+    font-size: 15px;
+    color: #212529;
+}
+
+/* Titre de l'annonce */
+.conversation-item p {
+    margin: 0;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* Survol */
+.conversation-item:hover {
+    background-color: #e9f2ff;
+    border-color: #0d6efd;
+}
+
+/* Navigation au clavier */
+.conversation-item:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 2px;
+}
+
+
+
+/* Champ de rédaction des messages */
+#contenu-message {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px 15px;
+
+    box-sizing: border-box;
+
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #212529;
+    background-color: #ffffff;
+
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+
+    resize: vertical;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Texte indicatif */
+#contenu-message::placeholder {
+    color: #888888;
+}
+
+/* Lorsque l'utilisateur clique dans le champ */
+#contenu-message:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Champ invalide */
+#contenu-message:invalid {
+    border-color: #35dc96;
+}
+
+
+/* Bouton d'envoi des messages */
+#conversation-panel button[type="submit"] {
+    padding: 11px 24px;
+
+    background-color: #0d6efd;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Survol */
+#conversation-panel button[type="submit"]:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* Clic */
+#conversation-panel button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Accessibilité clavier */
+#conversation-panel button[type="submit"]:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 3px;
+}
+
+
+
+/* Responsive tablette */
+@media (max-width: 768px) {
+
+    .messages-container {
+        width: 100%;
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .messages-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 12px;
+    }
+
+    #conversations-list {
+        padding: 10px;
+    }
+
+    #conversation-panel {
+        padding: 15px;
+        min-height: 350px;
+    }
+
+    .conversation-item {
+        padding: 12px;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+}
+
+
+
+/* Responsive téléphone */
+@media (max-width: 600px) {
+
+    .messages-container {
+        margin: 15px auto;
+        padding: 10px;
+    }
+
+    #mesMessages {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .messages-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #conversations-list {
+        max-height: 220px;
+        overflow-y: auto;
+        padding: 10px;
+    }
+
+    #conversation-panel {
+        min-height: 350px;
+        max-height: 500px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .conversation-item {
+        padding: 12px;
+    }
+
+    .conversation-item h3 {
+        font-size: 14px;
+    }
+
+    .conversation-item p {
+        font-size: 12px;
+    }
+
+    .message-bubble {
+        max-width: 90%;
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    #contenu-message {
+        min-height: 75px;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    #conversation-panel button[type="submit"] {
+        width: 100%;
+        padding: 12px;
+    }
+
+    #returnProfile a {
+        font-size: 15px;
+        padding: 10px 16px;
+    }
 }

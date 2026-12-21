@@ -1,39 +1,43 @@
-/*rgb(240, 191, 191)*/
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 80px 8%;
-    text-align: center;
-    background:fixed linear-gradient(
+body{
+
+    background: linear-gradient(
         135deg,
         #ffffff,
         #fefff5,
         #e1f2ed,
         #accde8
     );
-    
-   
+}
+/* Section principale */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 80px 8%;
+    box-sizing: border-box;
+    text-align: center;
+
+    /*
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #fefff5,
+        #e1f2ed,
+        #accde8
+    );
+    */
 }
 
 .hero-content {
+    width: 100%;
     max-width: 850px;
     margin: 0 auto;
 }
 
-/*.hero-tag {
-    display: inline-block;
-    background-color: #9c9caa;
-    font-family: Verdana;
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-    */
+/* Titre et texte*/
 
 .hero h1 {
     font-size: 52px;
@@ -48,7 +52,7 @@
 }
 
 .hero h2 {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: Verdana;
     font-size: 23px;
     color: #000000;
     font-weight: 500;
@@ -60,9 +64,12 @@
     font-size: 16px;
     line-height: 1.8;
     color: #6e6e6e;
+
     max-width: 700px;
     margin: 0 auto 30px;
 }
+
+/* Boutons hero*/
 
 .hero-buttons {
     display: flex;
@@ -74,63 +81,55 @@
 .hero-buttons a {
     display: inline-block;
     padding: 14px 25px;
+
     border-radius: 8px;
     text-decoration: none;
+
+    font-family: Verdana;
     font-size: 15px;
     font-weight: bold;
-    transition: 0.3s ease;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
 }
 
 .btn-primary {
-    font-family: Verdana;
-    background-color:#2b6777;
+    background-color: #2b6777;
     color: #ffffff;
     border: 1px solid #c8d8e4;
 }
 
 .btn-primary:hover {
-    font-family: Verdana;
     background-color: #f2f2f2;
     color: #2b6777;
     transform: translateY(-2px);
 }
 
 .btn-secondary {
-    font-family: Verdana;
     background-color: #c8d8e4;
     color: #2b6777;
     border: 1px solid #2b6777;
 }
 
 .btn-secondary:hover {
-    font-family: Verdana;
     background-color: #a4ccd1;
     color: #ffffff;
     transform: translateY(-2px);
-    border: 1px solid #2b6777;
 }
 
-/* RESPONSIVE */
+.hero-buttons a:focus-visible {
+    outline: 3px solid #0d6efd;
+    outline-offset: 4px;
+}
+
+/* Responsive tablette */
 
 @media (max-width: 768px) {
 
-   .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 80px 8%;
-    text-align: center;
-    background:fixed linear-gradient(
-        135deg,
-        #ffffff,
-        #fefff5,
-        #e1f2ed,
-        #accde8
-    );
-    
-   
-}
+    .hero {
+        padding: 70px 6%;
+    }
 
     .hero h1 {
         font-size: 36px;
@@ -147,6 +146,38 @@
     .hero-buttons {
         flex-direction: column;
         align-items: stretch;
+    }
+
+}
+
+/* Responsive mobile */
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: calc(100vh - 60px);
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .hero p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        font-size: 14px;
     }
 
 }
