@@ -766,4 +766,151 @@ router.post('/', authentifier, async (req, res) => {
 });
 
 
+// DELETE, Supprimer une annonce appartenant à l'utilisateur connecté
+
+router.delete('/:id', authentifier, async (req, res) => {
+
+    let client;
+    let transactionDemarree = false;
+
+    let cheminsPhotos = [];
+
+    try {
+
+        // Vérifier l'identifiant de l'annonce
+        const listingId = Number(req.params.id);
+
+        if (!Number.isSafeInteger(listingId) || listingId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Identifiant de l'annonce invalide."
+            });
+        }
+
+        // Ouvrir une connexion PostgreSQL
+        client = await pool.connect();
+
+        // Démarrer la transaction
+        await client.query('BEGIN');
+        transactionDemarree = true;
+
+        // Vérifier que l'annonce appartient à l'utilisateur connecté
+        const annonceExistante = await client.query(
+            `SELECT id
+             FROM listings
+             WHERE id = $1 AND user_id = $2
+             FOR UPDATE`,
+            [listingId, req.user.id]
+        );
+
+        if (annonceExistante.rows.length === 0) {
+
+            await client.query('ROLLBACK');
+            transactionDemarree = false;
+
+            return res.status(404).json({
+                success: false,
+                message: 'Annonce introuvable ou accès non autorisé.'
+            });
+        }
+
+        // Récupérer les chemins des photos avant suppression
+        const resultatPhotos = await client.query(
+            `SELECT storage_path
+             FROM listing_photos
+             WHERE listing_id = $1`,
+            [listingId]
+        );
+
+        cheminsPhotos = resultatPhotos.rows.map(
+            photo => photo.storage_path
+        );
+
+        // Supprimer l'annonce
+        // Les contraintes ON DELETE CASCADE
+        // supprimeront les données associées
+        await client.query(
+            `DELETE FROM listings
+             WHERE id = $1 AND user_id = $2`,
+            [listingId, req.user.id]
+        );
+
+        // Confirmer la suppression dans PostgreSQL
+        await client.query('COMMIT');
+        transactionDemarree = false;
+
+        // Supprimer les fichiers physiques dans Supabase Storage
+        let photosSupprimees = true;
+
+        if (cheminsPhotos.length > 0) {
+
+            try {
+
+                const { error } = await supabase
+                    .storage
+                    .from('koto-listings')
+                    .remove(cheminsPhotos);
+
+                if (error) {
+                    photosSupprimees = false;
+
+                    console.error(
+                        'Erreur lors de la suppression des photos :',
+                        error.message
+                    );
+                }
+
+            } catch (storageError) {
+
+                photosSupprimees = false;
+
+                console.error(
+                    'Erreur Storage :',
+                    storageError.message
+                );
+            }
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: photosSupprimees
+                ? 'Annonce supprimée avec succès.'
+                : "Annonce supprimée, mais certaines photos n'ont pas pu être supprimées.",
+            photos_supprimees: photosSupprimees
+        });
+
+    } catch (error) {
+
+        // Annuler la transaction en cas d'erreur
+        if (client && transactionDemarree) {
+            try {
+                await client.query('ROLLBACK');
+            } catch (rollbackError) {
+                console.error(
+                    'Erreur lors du ROLLBACK :',
+                    rollbackError.message
+                );
+            }
+        }
+
+        console.error(
+            "Erreur lors de la suppression de l'annonce :",
+            error
+        );
+
+        return res.status(500).json({
+            success: false,
+            message: "Impossible de supprimer l'annonce."
+        });
+
+    } finally {
+
+        if (client) {
+            client.release();
+        }
+    }
+});
+
+
+
 module.exports = router;

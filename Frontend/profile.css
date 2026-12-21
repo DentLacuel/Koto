@@ -14,3 +14,364 @@
     font-family: Verdana;
     font-size: 22px;
 }
+
+.delete-listing-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.delete-listing-button:hover {
+    background-color: #b02a37;
+}
+
+.delete-listing-button:focus-visible {
+    outline: 3px solid #f5a6ad;
+    outline-offset: 2px;
+}
+
+.edit-listing-button {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.edit-listing-button:hover {
+    background-color: #0b5ed7;
+}
+
+.edit-listing-button:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 2px;
+}
+
+
+/* ===== Fenêtre de modification ===== */
+
+.edit-listing-dialog {
+    overflow-y: auto;
+    box-sizing: border-box;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    padding: 30px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+
+
+/* Arrière-plan */
+.edit-listing-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* En-tête */
+.edit-listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.edit-listing-header h2 {
+    margin: 0;
+    color: #333333;
+    font-size: 24px;
+}
+
+/* Bouton fermer */
+#close-edit-dialog {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #666666;
+    cursor: pointer;
+    padding: 4px 10px;
+}
+
+#close-edit-dialog:hover {
+    color: #dc3545;
+}
+
+/* Labels */
+#edit-listing-form label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* Champs */
+#edit-listing-form input:not([type="file"]),
+#edit-listing-form textarea,
+#edit-listing-form select {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 18px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+/* Zone de description */
+#edit-listing-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Focus des champs */
+#edit-listing-form input:focus,
+#edit-listing-form textarea:focus,
+#edit-listing-form select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Section des photos */
+.edit-photos-section {
+    margin-top: 20px;
+}
+
+.edit-photos-section h3 {
+    margin-bottom: 15px;
+    color: #333333;
+}
+
+#edit-existing-photos,
+#edit-photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.edit-existing-photo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.edit-existing-photo img,
+#edit-photo-preview img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Boutons Retirer des photos */
+.edit-existing-photo button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 6px;
+    cursor: pointer;
+}
+
+/* Messages de statut */
+#edit-photo-status,
+#edit-form-status {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Actions du formulaire */
+.edit-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Bouton Annuler */
+#cancel-edit {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+#cancel-edit:hover {
+    background-color: #565e64;
+}
+
+/* Bouton Enregistrer */
+#save-edit {
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+#save-edit:hover {
+    background-color: #146c43;
+}
+
+/* Accessibilité clavier */
+.edit-listing-dialog button:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 2px;
+}
+
+/* Responsive Tab*/
+
+@media (max-width: 768px) {
+
+    /* Contenu du profil */
+    .profile-container {
+        width: 95%;
+        margin: 0 auto;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    #maMessagerie,
+    #mesAnnonces {
+        font-size: 19px;
+    }
+
+    /* Grille des annonces */
+    .my-listings-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    /* Boutons des annonces */
+    .edit-listing-button,
+    .delete-listing-button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    /* Fenêtre de modification */
+    .edit-listing-dialog {
+        width: calc(100vw - 32px);
+        max-width: 600px;
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        padding: 24px;
+    }
+}
+
+
+/* ===== Responsive tel*/
+
+@media (max-width: 480px) {
+
+    .profile-container {
+        width: 100%;
+        padding: 12px;
+    }
+
+    #connexionProfile {
+        font-size: 23px;
+        text-align: center;
+    }
+
+    #maMessagerie,
+    #mesAnnonces {
+        font-size: 17px;
+    }
+
+    /* Une colonne sur téléphone */
+    .my-listings-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    /* Boutons des annonces */
+    .edit-listing-button,
+    .delete-listing-button {
+        padding: 10px 12px;
+        font-size: 13px;
+        margin: 5px 4px 5px 0;
+    }
+
+    /* Fenêtre de modification */
+    .edit-listing-dialog {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 16px;
+    }
+
+    .edit-listing-header {
+        gap: 10px;
+    }
+
+    .edit-listing-header h2 {
+        font-size: 19px;
+    }
+
+    #close-edit-dialog {
+        font-size: 25px;
+        padding: 4px 8px;
+    }
+
+    /* Champs */
+    #edit-listing-form input:not([type="file"]),
+    #edit-listing-form textarea,
+    #edit-listing-form select {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    #edit-listing-form textarea {
+        min-height: 100px;
+    }
+
+    /* Photos */
+    #edit-existing-photos,
+    #edit-photo-preview {
+        gap: 8px;
+    }
+
+    .edit-existing-photo img,
+    #edit-photo-preview img {
+        width: 85px;
+        height: 85px;
+    }
+
+    /* Boutons Annuler et Enregistrer */
+    .edit-form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .edit-form-actions button {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
