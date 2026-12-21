@@ -385,6 +385,19 @@ function afficherMesAnnonces(annonces) {
 
     info.appendChild(editButton);
 
+    // Bouton Supprimer
+    const deleteButton = document.createElement('button');
+
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Supprimer';
+    deleteButton.classList.add('delete-listing-button');
+
+    deleteButton.addEventListener('click', () => {
+    supprimerAnnonce(annonce);
+    });
+
+info.appendChild(deleteButton);
+
     // Assembler la carte
     card.append(imageContainer, info);
 
@@ -416,6 +429,69 @@ editPhotoInput.addEventListener(
     'change',
     afficherApercuNouvellesPhotos
 );
+
+
+// Supprimer une annonce de l'utilisateur connecté
+async function supprimerAnnonce(annonce) {
+
+    // Demander une confirmation avant la suppression
+    const confirmation = window.confirm(
+        `Voulez-vous vraiment supprimer l'annonce "${annonce.title}" ?\n\nCette action supprimera également ses photos, ses conversations et les messages associés.`
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    try {
+
+        // Récupérer la session Supabase
+        const { data, error } =
+            await window.kotoSupabase.auth.getSession();
+
+        if (error) {
+            throw error;
+        }
+
+        const session = data.session;
+
+        if (!session) {
+            window.alert('Votre session a expiré. Veuillez vous reconnecter.');
+            window.location.replace('login.html');
+            return;
+        }
+
+        // Envoyer la requête DELETE au backend
+        const response = await fetch(
+            `${API_BASE_URL}/api/listings/${annonce.id}`,
+            {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${session.access_token}`
+                }
+            }
+        );
+
+        const resultat = await response.json();
+
+        if (!response.ok) {
+            throw new Error(resultat.message || 'Erreur lors de la suppression.');
+        }
+
+        window.alert(resultat.message);
+
+        // Actualiser les annonces affichées
+        await chargerMesAnnonces();
+
+    } catch (error) {
+
+        console.error('Erreur lors de la suppression :', error);
+
+        window.alert(
+            'Impossible de supprimer cette annonce. Veuillez réessayer.'
+        );
+    }
+}
 
 
 // Enregistrer les modifications d'une annonce
@@ -569,7 +645,7 @@ editForm.addEventListener('submit', async (event) => {
 
         // Envoyer les modifications à Express
         editFormStatus.textContent =
-            'Enregistrement de l’annonce...';
+            "Enregistrement de l'annonce...";
 
         const responseModification = await fetch(
             `${API_BASE_URL}/api/listings/${annonceEnCours.id}`,
@@ -620,7 +696,7 @@ editForm.addEventListener('submit', async (event) => {
     } catch (error) {
 
         console.error(
-            'Erreur lors de la modification de l’annonce :',
+            "Erreur lors de la modification de l'annonce :",
             error
         );
 
