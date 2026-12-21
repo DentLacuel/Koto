@@ -266,6 +266,17 @@ const champMessage = document.createElement('textarea');
       champMessage.required = true;
       champMessage.rows = 3;
 
+      champMessage.addEventListener('keydown', (event) => {
+
+    if (event.key === 'Enter' && !event.shiftKey) {
+
+        event.preventDefault();
+
+        // Envoyer le formulaire
+        champMessage.form.requestSubmit();
+    }
+
+});
 
 // Bouton d'envoi
 const boutonEnvoyer = document.createElement('button');

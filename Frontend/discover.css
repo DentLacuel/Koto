@@ -95,20 +95,7 @@
     margin-bottom: 5px;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-    .discover-filters {
-        flex-direction: column;
-    }
 
-    .discover-filters select {
-        min-width: 100%;
-    }
-
-    .discover-container {
-        padding: 25px 16px;
-    }
-}
 
 /* le placeholder pour image*/
 .listing-image-placeholder {
@@ -150,6 +137,7 @@
     line-height: 1.6;
     overflow-wrap: anywhere;
     margin-top: 8px;
+    font-family: Verdana;
 }
 
 /* Nom du vendeur */
@@ -157,26 +145,51 @@
     color: #555;
     font-size: 0.9rem;
     margin-top: 12px;
-}
-
-/* Adaptation mobile */
-@media (max-width: 600px) {
-    .listing-card.expanded {
-        grid-column: 1 / -1;
-    }
+    font-family: Verdana;
+    font-weight: bold;
+    font-size: 14px;
+   
 }
 
 
-/* Agrandir la photo sur mobile lorsque la carte est ouverte */
-@media (max-width: 700px) {
-    .listing-card.expanded .listing-image-placeholder {
-        height: 400px;
-    }
+/*Bouton contacter vendeur*/
+.btn-contacter-vendeur {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 15px;
 
-    .listing-card.expanded .listing-image {
-        height: 100%;
-    }
+    background-color: #0d6efd;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
 }
+
+.btn-contacter-vendeur:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+.btn-contacter-vendeur:active {
+    transform: translateY(0);
+}
+
+.btn-contacter-vendeur:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 3px;
+}
+
+
+
 
 /* Permettre le positionnement des commandes sur la photo */
 .listing-image-placeholder {
@@ -296,6 +309,40 @@
     font-size: 0.9rem;
 }
 
+
+/* Adaptation mobile */
+@media (max-width: 600px) {
+    .listing-card.expanded {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* Agrandir la photo sur mobile lorsque la carte est ouverte */
+@media (max-width: 700px) {
+    .listing-card.expanded .listing-image-placeholder {
+        height: 400px;
+    }
+
+    .listing-card.expanded .listing-image {
+        height: 100%;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .discover-filters {
+        flex-direction: column;
+    }
+
+    .discover-filters select {
+        min-width: 100%;
+    }
+
+    .discover-container {
+        padding: 25px 16px;
+    }
+}
 /* Adaptation mobile */
 @media (max-width: 600px) {
     .photo-lightbox {

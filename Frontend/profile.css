@@ -5,14 +5,57 @@
     font-family: Verdana;
 }
 
-#maMessagerie {
+
+/* Bouton Ma messagerie */
+#maMessagerie a {
+    display: inline-block;
+    padding: 12px 22px;
+
+    background-color: #0d6efd;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+
+    border-radius: 6px;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+
     font-family: Verdana;
-    font-size: 22px;
 }
 
+#maMessagerie a:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+#maMessagerie a:active {
+    transform: translateY(0);
+}
+
+#maMessagerie a:focus-visible {
+    outline: 3px solid #9ec5fe;
+    outline-offset: 3px;
+}
+
+
 #mesAnnonces{
+     display: inline-block;
+    padding: 12px 22px;
+
+    background-color: #3aad91;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+
+    border-radius: 6px;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+
     font-family: Verdana;
-    font-size: 22px;
 }
 
 .delete-listing-button {
