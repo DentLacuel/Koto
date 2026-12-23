@@ -49,6 +49,12 @@ jobs:
 
           test -f Frontend/style.css
           test -f Frontend/discover.css
+          test -f Frontend/create-listing.css
+          test -f Frontend/howToUse.css
+          test -f Frontend/login.css
+          test -f Frontend/messages.css
+          test -f Frontend/profile.css
+          test -f Frontend/register.css
 
         
       - name: Vérifier la syntaxe JavaScript
