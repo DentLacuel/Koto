@@ -39,7 +39,36 @@ jobs:
       - name: Vérifier les fichiers essentiels
         run: |
           test -f Frontend/index.html
+          test -f Frontend/discover.html
+          test -f Frontend/create-listing.html
+          test -f Frontend/howToUse.html
+          test -f Frontend/login.html
+          test -f Frontend/register.html
+          test -f Frontend/messages.html
+          test -f Frontend/profile.html
+
           test -f Frontend/style.css
+          test -f Frontend/discover.css
+          test -f Frontend/create-listing.css
+          test -f Frontend/howToUse.css
+          test -f Frontend/login.css
+          test -f Frontend/messages.css
+          test -f Frontend/profile.css
+          test -f Frontend/register.css
+
+        
+      - name: Vérifier la syntaxe JavaScript
+        run: |
+          node --check index.js
+          node --check Frontend/script.js
+          node --check Frontend/auth-ui.js
+          node --check Frontend/discover.js
+          node --check Frontend/login.js
+          node --check Frontend/register.js
+          node --check Frontend/messages.js
+          node --check Frontend/profile.js
+          node --check Frontend/create-listing.js
+
 
   deploy:
     name: Déploiement Render
